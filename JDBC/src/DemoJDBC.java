@@ -15,7 +15,7 @@ public class DemoJDBC{
          */
 
         //Optional line
-        Class.forName("org.postgresql.Driver");
+//        Class.forName("org.postgresql.Driver");
 
         String url = "jdbc:postgresql://localhost:5432/Demo";
         String uname = "postgres";
@@ -24,22 +24,30 @@ public class DemoJDBC{
 //        String sql = "update student set sname = 'Max' where sid = 5";
         // String sql = "delete from student where sid = 5 ";
 
-        String sql = "insert into student values(?, ?, ?)";
+//        String sql = "insert into student values(?, ?, ?)";
 
 
         int sid = 102;
         String sname = "Jasmine";
         int marks = 52;
 
+        String sql = "select sname from student where sid = 1";
+
         Connection con = DriverManager.getConnection(url, uname, pass);
-        
         System.out.println("Connection established");
 
-        PreparedStatement st = con.prepareStatement(sql);
-        st.setInt(1, sid);
-        st.setString(2, sname);
-        st.setInt(3, marks);
-        st.execute();
+        Statement sc = con.createStatement();
+        ResultSet rs = sc.executeQuery(sql);
+        rs.next();
+//        System.out.println(rs.next());
+        String name = rs.getString("sname");
+        System.out.println("Name of the student is " + name);
+
+//        PreparedStatement st = con.prepareStatement(sql);
+//        st.setInt(1, sid);
+//        st.setString(2, sname);
+//        st.setInt(3, marks);
+//        st.execute();
 //        
 
 
