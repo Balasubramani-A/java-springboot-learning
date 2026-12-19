@@ -31,17 +31,25 @@ public class DemoJDBC{
         String sname = "Jasmine";
         int marks = 52;
 
-        String sql = "select sname from student where sid = 1";
+//        String sql = "select sname from student where sid = 1";
+        var sql = "select * from student";
 
         Connection con = DriverManager.getConnection(url, uname, pass);
         System.out.println("Connection established");
 
         Statement sc = con.createStatement();
         ResultSet rs = sc.executeQuery(sql);
-        rs.next();
+//        rs.next();
 //        System.out.println(rs.next());
-        String name = rs.getString("sname");
-        System.out.println("Name of the student is " + name);
+//        String name = rs.getString("sname");
+//        System.out.println("Name of the student is " + name);
+
+        while(rs.next()){
+            System.out.print(rs.getInt(1) + " ");
+            System.out.print(rs.getString(2) + " ");
+            System.out.println(rs.getInt(3));
+        }
+
 
 //        PreparedStatement st = con.prepareStatement(sql);
 //        st.setInt(1, sid);
