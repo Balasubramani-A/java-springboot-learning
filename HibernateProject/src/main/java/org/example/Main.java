@@ -17,23 +17,27 @@ public class Main {
         l1.setModel("Rog");
         l1.setRam(16);
 
-//        Laptop l2 = new Laptop();
-//        l2.setLid(2);
-//        l2.setBrand("Apple");
-//        l2.setModel("Air");
-//        l2.setRam(16);
+        Laptop l2 = new Laptop();
+        l2.setLid(2);
+        l2.setBrand("Apple");
+        l2.setModel("Air");
+        l2.setRam(16);
 
-//        Laptop l3 = new Laptop();
-//        l2.setLid(3);
-//        l2.setBrand("Dell");
-//        l2.setModel("XPS");
-//        l2.setRam(8);
+        Laptop l3 = new Laptop();
+        l3.setLid(3);
+        l3.setBrand("Dell");
+        l3.setModel("XPS");
+        l3.setRam(8);
 
         Alien a1 = new Alien();
         a1.setAid(101);
         a1.setAname("Rahul");
         a1.setTech("Java");
-        a1.setLaptop(l1);
+//        a1.setLaptops(Arrays.asList(l1, l2, l3));
+
+        l1.setAlien(a1);
+        l2.setAlien(a1);
+        l3.setAlien(a1);
 
 //        Alien a2 = new Alien();
 //        a2.setAid(102);
@@ -66,15 +70,14 @@ public class Main {
 
         Transaction transaction = session.beginTransaction();
 
-//        session.persist(l1);
-//        session.persist(l2);
-//        session.persist(l3);
-//        session.persist(a1);
+        session.persist(l1);
+        session.persist(l2);
+        session.persist(l3);
+        session.persist(a1);
 //        session.persist(a2);
 //        session.persist(a3);
 
-        session.persist(a1);
-        session.persist(l1);
+
 
 
         transaction.commit();

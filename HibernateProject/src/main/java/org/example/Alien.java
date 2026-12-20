@@ -12,23 +12,12 @@ public class Alien {
     private int aid;
     private String aname;
 
-
-//    @ManyToMany
-//    private List<Laptop> laptops;
+    @OneToMany(mappedBy = "alien")
+    private List<Laptop> laptops;
     private String tech;
-    @OneToOne
-    public Laptop laptop;
 
-//    public List<Laptop> getLaptops() {
-//        return laptops;
-//    }
-//
-//    public void setLaptops(List<Laptop> laptops) {
-//        this.laptops = laptops;
-//    }
-
-
-
+//    @OneToOne
+//    public Laptop laptop;
 
 
     public int getAid() {
@@ -39,14 +28,6 @@ public class Alien {
         this.aid = aid;
     }
 
-    public String getTech() {
-        return tech;
-    }
-
-    public void setTech(String tech) {
-        this.tech = tech;
-    }
-
     public String getAname() {
         return aname;
     }
@@ -55,12 +36,20 @@ public class Alien {
         this.aname = aname;
     }
 
-    public Laptop getLaptop() {
-        return laptop;
+    public List<Laptop> getLaptops() {
+        return laptops;
     }
 
-    public void setLaptop(Laptop laptop) {
-        this.laptop = laptop;
+    public void setLaptops(List<Laptop> laptops) {
+        this.laptops = laptops;
+    }
+
+    public String getTech() {
+        return tech;
+    }
+
+    public void setTech(String tech) {
+        this.tech = tech;
     }
 
     @Override
@@ -68,7 +57,7 @@ public class Alien {
         return "Alien{" +
                 "aid=" + aid +
                 ", aname='" + aname + '\'' +
-                ", laptop=" + laptop +
+                ", laptops=" + laptops +
                 ", tech='" + tech + '\'' +
                 '}';
     }

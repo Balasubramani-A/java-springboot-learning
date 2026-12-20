@@ -15,7 +15,20 @@ public class Laptop {
 //    @OneToOne
 //    private Laptop laptop;
 //    @ManyToMany(mappedBy = "laptops")
+
+    @ManyToOne
+    private Alien alien;
+
+    public Alien getAlien() {
+        return alien;
+    }
+
+    public void setAlien(Alien alien) {
+        this.alien = alien;
+    }
+//    @ManyToOne
 //    private List<Alien> aliens;
+
 
 
 
