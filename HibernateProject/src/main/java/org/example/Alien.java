@@ -5,23 +5,27 @@ import jakarta.persistence.*;
 import java.util.List;
 
 @Entity
-@Table(name = "alien_table_temp")
+//@Table(name = "alien_table_temp")
 public class Alien {
 
     @Id
     private int aid;
     private String aname;
-    @ManyToMany
-    private List<Laptop> laptops;
+
+
+//    @ManyToMany
+//    private List<Laptop> laptops;
     private String tech;
+    @OneToOne
+    public Laptop laptop;
 
-    public List<Laptop> getLaptops() {
-        return laptops;
-    }
-
-    public void setLaptops(List<Laptop> laptops) {
-        this.laptops = laptops;
-    }
+//    public List<Laptop> getLaptops() {
+//        return laptops;
+//    }
+//
+//    public void setLaptops(List<Laptop> laptops) {
+//        this.laptops = laptops;
+//    }
 
 
 
@@ -51,12 +55,20 @@ public class Alien {
         this.aname = aname;
     }
 
+    public Laptop getLaptop() {
+        return laptop;
+    }
+
+    public void setLaptop(Laptop laptop) {
+        this.laptop = laptop;
+    }
+
     @Override
     public String toString() {
         return "Alien{" +
                 "aid=" + aid +
                 ", aname='" + aname + '\'' +
-                ", laptops=" + laptops +
+                ", laptop=" + laptop +
                 ", tech='" + tech + '\'' +
                 '}';
     }
