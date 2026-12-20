@@ -33,6 +33,7 @@ public class Main {
         a1.setAid(101);
         a1.setAname("Rahul");
         a1.setTech("Java");
+        a1.setLaptop(l1);
 
 //        Alien a2 = new Alien();
 //        a2.setAid(102);
@@ -72,8 +73,9 @@ public class Main {
 //        session.persist(a2);
 //        session.persist(a3);
 
-        session.persist(l1);
         session.persist(a1);
+        session.persist(l1);
+
 
         transaction.commit();
 
