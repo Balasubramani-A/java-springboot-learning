@@ -12,7 +12,8 @@ public class Alien {
     private int aid;
     private String aname;
 
-    @OneToMany
+    //by default it is lazy fetch
+    @OneToMany(fetch = FetchType.EAGER)
     private List<Laptop> laptops;
     private String tech;
 
