@@ -35,27 +35,23 @@ public class Main {
         a1.setTech("Java");
 //        a1.setLaptops(Arrays.asList(l1, l2, l3));
 
-        l1.setAlien(a1);
-        l2.setAlien(a1);
-        l3.setAlien(a1);
 
-//        Alien a2 = new Alien();
-//        a2.setAid(102);
-//        a2.setAname("Harsh");
-//        a2.setTech("Mern");
-//
+
+        Alien a2 = new Alien();
+        a2.setAid(102);
+        a2.setAname("Harsh");
+        a2.setTech("Mern");
+
 //        Alien a3 = new Alien();
 //        a3.setAid(103);
 //        a3.setAname("Kiran");
 //        a3.setTech("AI");
 
-//        a1.setLaptops(Arrays.asList(l1, l2));
-//        a2.setLaptops(Arrays.asList(l2, l3));
-//        a3.setLaptops((Arrays.asList(l1)));
+        a1.setLaptops(Arrays.asList(l1, l2));
+        a2.setLaptops(Arrays.asList(l3));
+
 //
-//        l1.setAliens(Arrays.asList(a1, a3));
-//        l2.setAliens(Arrays.asList(a1, a2));
-//        l3.setAliens(Arrays.asList(a2));
+
 
 
         Configuration cfg = new Configuration();
@@ -74,19 +70,27 @@ public class Main {
         session.persist(l2);
         session.persist(l3);
         session.persist(a1);
-//        session.persist(a2);
-//        session.persist(a3);
+        session.persist(a2);
 
 
 
 
         transaction.commit();
 
-        Alien a2 = session.find(Alien.class, 101);
-        System.out.println(a2);
+//        Alien a2 = session.find(Alien.class, 101);
+//        System.out.println(a2);
 
         session.close();
+
+        Session session1 = sf.openSession();
+
+        Alien a5 = session1.find(Alien.class, 101);
+
+        session1.close();
+
         sf.close();
+
+
 
 
 

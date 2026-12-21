@@ -12,7 +12,7 @@ public class Alien {
     private int aid;
     private String aname;
 
-    @OneToMany(mappedBy = "alien")
+    @OneToMany
     private List<Laptop> laptops;
     private String tech;
 

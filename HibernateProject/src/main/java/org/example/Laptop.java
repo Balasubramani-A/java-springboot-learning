@@ -12,33 +12,14 @@ public class Laptop {
     private String brand;
     private String model;
     private int ram;
-//    @OneToOne
-//    private Laptop laptop;
-//    @ManyToMany(mappedBy = "laptops")
-
-    @ManyToOne
-    private Alien alien;
-
-    public Alien getAlien() {
-        return alien;
-    }
-
-    public void setAlien(Alien alien) {
-        this.alien = alien;
-    }
-//    @ManyToOne
-//    private List<Alien> aliens;
 
 
 
 
-//    public List<Alien> getAliens() {
-//        return aliens;
-//    }
-//
-//    public void setAliens(List<Alien> aliens) {
-//        this.aliens = aliens;
-//    }
+
+
+
+
 
     public String getBrand() {
         return brand;
