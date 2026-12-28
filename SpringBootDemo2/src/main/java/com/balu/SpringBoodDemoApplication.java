@@ -1,5 +1,8 @@
 package com.balu;
 
+import com.balu.model.Alien;
+import com.balu.model.Laptop;
+import com.balu.service.LaptopService;
 import org.springframework.boot.SpringApplication;
 import org.springframework.boot.autoconfigure.SpringBootApplication;
 import org.springframework.context.ApplicationContext;
@@ -10,9 +13,14 @@ public class SpringBoodDemoApplication {
     public static void main(String[] args) {
         ApplicationContext context = SpringApplication.run(SpringBoodDemoApplication.class, args);
 
-        Alien obj = context.getBean(Alien.class);
-        System.out.println(obj.getAge());
-        obj.code();
+//        Alien obj = context.getBean(Alien.class);
+//        System.out.println(obj.getAge());
+//        obj.code();
+
+        LaptopService service = context.getBean(LaptopService.class);
+        Laptop lap = context.getBean(Laptop.class);
+
+        service.addLaptop(lap);
 
     }
 }

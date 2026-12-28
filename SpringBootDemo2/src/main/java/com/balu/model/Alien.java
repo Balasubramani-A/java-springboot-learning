@@ -1,4 +1,4 @@
-package com.balu;
+package com.balu.model;
 
 
 import org.springframework.beans.factory.annotation.Autowired;
