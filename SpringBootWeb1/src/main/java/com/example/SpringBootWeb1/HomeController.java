@@ -5,6 +5,7 @@ import jakarta.servlet.http.HttpServletResponse;
 import jakarta.servlet.http.HttpSession;
 import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
+import org.springframework.web.bind.annotation.ModelAttribute;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RequestParam;
 import org.springframework.web.servlet.ModelAndView;
@@ -16,6 +17,11 @@ public class HomeController {
     public String home(){
         System.out.println("Home method called");
         return "index";
+    }
+
+    @ModelAttribute("course")
+    public String courseName(){
+        return "Java";
     }
 
 //    @RequestMapping("/add")
@@ -30,13 +36,9 @@ public class HomeController {
 //    }
 
     @RequestMapping("/addAlien")
-    public ModelAndView add(@RequestParam("aid") int aid, @RequestParam("aname") String aname, ModelAndView mv){
-//
-        Alien alien = new Alien();
-        alien.setAid(aid);
-        alien.setAname(aname);
-        mv.addObject("alien", alien);
-        mv.setViewName("result");
-        return mv;
+    public String add(@ModelAttribute Alien alien){
+
+        return "result";
+
     }
 }
