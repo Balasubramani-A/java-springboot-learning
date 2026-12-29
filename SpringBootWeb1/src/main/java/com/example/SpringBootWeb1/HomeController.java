@@ -7,6 +7,7 @@ import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RequestParam;
+import org.springframework.web.servlet.ModelAndView;
 
 @Controller
 public class HomeController {
@@ -14,16 +15,28 @@ public class HomeController {
     @RequestMapping("/")
     public String home(){
         System.out.println("Home method called");
-        return "index.jsp";
+        return "index";
     }
 
-    @RequestMapping("/add")
-    public String add(@RequestParam("num1") int num1, @RequestParam("num2") int num2, Model model){
-//
-        int result = num1 + num2;
-        model.addAttribute("result", result);
+//    @RequestMapping("/add")
+//    public ModelAndView add(@RequestParam("aid") int aid, @RequestParam("aname") String aname, ModelAndView mv){
+////
+//        Alien alien = new Alien();
+//        alien.setAid(aid);
+//        alien.setAname(aname);
+//        mv.addObject("alien", alien);
+//        mv.setViewName("result");
+//        return mv;
+//    }
 
-//        System.out.println(result);
-        return "result.jsp";
+    @RequestMapping("/addAlien")
+    public ModelAndView add(@RequestParam("aid") int aid, @RequestParam("aname") String aname, ModelAndView mv){
+//
+        Alien alien = new Alien();
+        alien.setAid(aid);
+        alien.setAname(aname);
+        mv.addObject("alien", alien);
+        mv.setViewName("result");
+        return mv;
     }
 }
