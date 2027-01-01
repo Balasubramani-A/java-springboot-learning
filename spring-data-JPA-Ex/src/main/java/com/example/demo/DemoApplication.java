@@ -37,7 +37,8 @@ public class DemoApplication {
 //		repo.save(s3);
 
 //		System.out.println(repo.findAll());
-		System.out.println(repo.findById(103));
+//		System.out.println(repo.findById(103));
+		System.out.println(repo.findByName("Navin"));
 	}
 
 }
